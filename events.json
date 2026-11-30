@@ -2450,20 +2450,20 @@
     }
   ],
   "asOf": "2026-11-23",
-  "runningCheckedAt": "2026-11-28",
+  "runningCheckedAt": "2026-11-30",
   "collectionStatus": [
     {
       "name": "FFA",
       "url": "https://www.athle.fr/base/calendrier",
       "status": "ok",
-      "checkedAt": "2026-11-28",
-      "rows": 6,
-      "inArea": 3
+      "checkedAt": "2026-11-30",
+      "rows": 5,
+      "inArea": 4
     },
     {
       "name": "FFA calendrier mensuel",
       "url": "https://www.athle.fr/contenu/tout-le-calendrier-2027/5255",
-      "checkedAt": "2026-11-28",
+      "checkedAt": "2026-11-30",
       "discovered": 0,
       "read": 0,
       "failed": 0,
@@ -2480,7 +2480,7 @@
       "status": "unavailable",
       "regionalRows": 0,
       "areaCandidates": 0,
-      "checkedAt": "2026-11-28",
+      "checkedAt": "2026-11-30",
       "error": "robots.txt interdit la collecte : https://www.athle.fr/bases/liste.aspx?frmbase=calendrier&frmdate1=&frmdate2=&frmdepartement=&frmepreuve=&frmespace=0&frmligue=G-E&frmmode=1&frmniveau=&frmniveaulab=&f"
     },
     {
@@ -2489,9 +2489,9 @@
       "years": {
         "2026": {
           "status": "ok",
-          "rows": 444,
-          "upcoming": 24,
-          "inArea": 18,
+          "rows": 445,
+          "upcoming": 19,
+          "inArea": 13,
           "excludedType": 21,
           "unrecognizedCities": [
             "Gaschney",
@@ -2501,12 +2501,12 @@
             "Masevaux"
           ],
           "skippedDates": 0,
-          "candidates": 10
+          "candidates": 8
         },
         "2027": {
           "status": "ok",
-          "rows": 424,
-          "upcoming": 410,
+          "rows": 428,
+          "upcoming": 414,
           "inArea": 175,
           "excludedType": 14,
           "unrecognizedCities": [
@@ -2546,31 +2546,31 @@
         }
       },
       "pagesOk": 2,
-      "candidates": 125,
-      "checkedAt": "2026-11-28",
+      "candidates": 123,
+      "checkedAt": "2026-11-30",
       "url": "https://www.alsace-en-courant.com/courses/index_2026.php"
     },
     {
       "name": "Courses 2027 documentees",
       "status": "ok",
-      "checkedAt": "2026-11-28",
+      "checkedAt": "2026-11-30",
       "catalogueSize": 4,
       "new": 0
     },
     {
       "name": "Cross corpo 68",
       "url": "https://www.crosscorpos68.fr/",
-      "checkedAt": "2026-11-28",
+      "checkedAt": "2026-11-30",
       "status": "live",
       "scheduled": 5,
       "live": 5
     }
   ],
   "collectionSummary": {
-    "date": "2026-11-28",
+    "date": "2026-11-30",
     "sourcesOk": 4,
     "sourcesTotal": 6,
-    "candidates": 137,
+    "candidates": 136,
     "added": 0,
     "conflicts": 0,
     "officialWatchOk": 2,
