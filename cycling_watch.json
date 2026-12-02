@@ -1,5 +1,5 @@
 {
-  "lastCheckedAt": "2026-11-30T08:19:59+00:00",
+  "lastCheckedAt": "2026-12-02T03:33:17+00:00",
   "sources": [
     {
       "event_id": "cyc-babybel-route-2027",
@@ -15,7 +15,7 @@
       "event_id": "cyc-babybel-gravel-2027",
       "url": "https://cyclosportive-babybel.fr/",
       "result": "OK",
-      "sha256": "f7fbca5a314282864d30fd5d2e04fd8a702294ac43c4d93a3a52ebd44d618580",
+      "sha256": "60f57d5aeb02f5c1ff05d16e33351ac9e59ddf16881e94ad94dd42e390e2da3a",
       "dates_2027_detectees": [
         "2027-03-15",
         "2027-05-16"
@@ -48,7 +48,7 @@
       "event_id": "cyc-gfny-2027",
       "url": "https://grandballon.gfny.com/",
       "result": "OK",
-      "sha256": "334c72e3083103f50f59e94c5556b3d416dc7a26bf2d9306306bc9a67d421f4c",
+      "sha256": "58ef13599b916c73f119e0744a41046180998abeb31e3afda69818e153ae8687",
       "dates_2027_detectees": [
         "2027-07-18"
       ],
