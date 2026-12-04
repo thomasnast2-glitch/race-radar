@@ -2193,6 +2193,7 @@
       "end": "2027-10-24",
       "kind": "Trail",
       "dist": [
+        9.0,
         38.0
       ],
       "zone": "nord",
@@ -2512,21 +2513,21 @@
       "young": false
     }
   ],
-  "asOf": "2026-12-03",
-  "runningCheckedAt": "2026-12-03",
+  "asOf": "2026-12-04",
+  "runningCheckedAt": "2026-12-04",
   "collectionStatus": [
     {
       "name": "FFA",
       "url": "https://www.athle.fr/base/calendrier",
       "status": "ok",
-      "checkedAt": "2026-12-03",
+      "checkedAt": "2026-12-04",
       "rows": 5,
       "inArea": 4
     },
     {
       "name": "FFA calendrier mensuel",
       "url": "https://www.athle.fr/contenu/tout-le-calendrier-2027/5255",
-      "checkedAt": "2026-12-03",
+      "checkedAt": "2026-12-04",
       "discovered": 0,
       "read": 0,
       "failed": 0,
@@ -2543,7 +2544,7 @@
       "status": "unavailable",
       "regionalRows": 0,
       "areaCandidates": 0,
-      "checkedAt": "2026-12-03",
+      "checkedAt": "2026-12-04",
       "error": "robots.txt interdit la collecte : https://www.athle.fr/bases/liste.aspx?frmbase=calendrier&frmdate1=&frmdate2=&frmdepartement=&frmepreuve=&frmespace=0&frmligue=G-E&frmmode=1&frmniveau=&frmniveaulab=&f"
     },
     {
@@ -2610,31 +2611,31 @@
       },
       "pagesOk": 2,
       "candidates": 128,
-      "checkedAt": "2026-12-03",
+      "checkedAt": "2026-12-04",
       "url": "https://www.alsace-en-courant.com/courses/index_2026.php"
     },
     {
       "name": "Courses 2027 documentees",
       "status": "ok",
-      "checkedAt": "2026-12-03",
+      "checkedAt": "2026-12-04",
       "catalogueSize": 4,
       "new": 0
     },
     {
       "name": "Cross corpo 68",
       "url": "https://www.crosscorpos68.fr/",
-      "checkedAt": "2026-12-03",
+      "checkedAt": "2026-12-04",
       "status": "live",
       "scheduled": 5,
       "live": 5
     }
   ],
   "collectionSummary": {
-    "date": "2026-12-03",
+    "date": "2026-12-04",
     "sourcesOk": 4,
     "sourcesTotal": 6,
     "candidates": 141,
-    "added": 4,
+    "added": 0,
     "conflicts": 0,
     "officialWatchOk": 2,
     "officialWatchTotal": 2
