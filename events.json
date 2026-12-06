@@ -360,6 +360,32 @@
       "id": "corpo-45136c20414c"
     },
     {
+      "id": "ffa-7a540b954215",
+      "name": "29ème Cross de Lingolsheim",
+      "city": "Lingolsheim",
+      "date": "2026-12-13",
+      "end": "2026-12-13",
+      "kind": "Cross",
+      "dist": [],
+      "zone": "nord",
+      "source": "https://www.athle.fr/competitions/29eme-cross-de-lingolsheim/335135",
+      "certainty": "à vérifier",
+      "country": "FR"
+    },
+    {
+      "id": "ffa-5accf97523aa",
+      "name": "Corrida d'Illkirch",
+      "city": "Illkirch Graffenstaden",
+      "date": "2026-12-13",
+      "end": "2026-12-13",
+      "kind": "Cross",
+      "dist": [],
+      "zone": "nord",
+      "source": "https://www.athle.fr/competitions/corrida-d-illkirch/357019",
+      "certainty": "à vérifier",
+      "country": "FR"
+    },
+    {
       "id": "r14",
       "name": "Corrida de Noël",
       "city": "Illkirch-Graffenstaden",
@@ -2513,21 +2539,21 @@
       "young": false
     }
   ],
-  "asOf": "2026-12-04",
-  "runningCheckedAt": "2026-12-04",
+  "asOf": "2026-12-06",
+  "runningCheckedAt": "2026-12-06",
   "collectionStatus": [
     {
       "name": "FFA",
       "url": "https://www.athle.fr/base/calendrier",
       "status": "ok",
-      "checkedAt": "2026-12-04",
-      "rows": 5,
-      "inArea": 4
+      "checkedAt": "2026-12-06",
+      "rows": 10,
+      "inArea": 5
     },
     {
       "name": "FFA calendrier mensuel",
       "url": "https://www.athle.fr/contenu/tout-le-calendrier-2027/5255",
-      "checkedAt": "2026-12-04",
+      "checkedAt": "2026-12-06",
       "discovered": 0,
       "read": 0,
       "failed": 0,
@@ -2544,7 +2570,7 @@
       "status": "unavailable",
       "regionalRows": 0,
       "areaCandidates": 0,
-      "checkedAt": "2026-12-04",
+      "checkedAt": "2026-12-06",
       "error": "robots.txt interdit la collecte : https://www.athle.fr/bases/liste.aspx?frmbase=calendrier&frmdate1=&frmdate2=&frmdepartement=&frmepreuve=&frmespace=0&frmligue=G-E&frmmode=1&frmniveau=&frmniveaulab=&f"
     },
     {
@@ -2554,12 +2580,11 @@
         "2026": {
           "status": "ok",
           "rows": 445,
-          "upcoming": 19,
+          "upcoming": 18,
           "inArea": 13,
           "excludedType": 21,
           "unrecognizedCities": [
             "Gaschney",
-            "Gunsbach",
             "Hirsingue",
             "Hésingue",
             "Masevaux"
@@ -2569,8 +2594,8 @@
         },
         "2027": {
           "status": "ok",
-          "rows": 443,
-          "upcoming": 427,
+          "rows": 444,
+          "upcoming": 428,
           "inArea": 182,
           "excludedType": 16,
           "unrecognizedCities": [
@@ -2611,31 +2636,31 @@
       },
       "pagesOk": 2,
       "candidates": 128,
-      "checkedAt": "2026-12-04",
+      "checkedAt": "2026-12-06",
       "url": "https://www.alsace-en-courant.com/courses/index_2026.php"
     },
     {
       "name": "Courses 2027 documentees",
       "status": "ok",
-      "checkedAt": "2026-12-04",
+      "checkedAt": "2026-12-06",
       "catalogueSize": 4,
       "new": 0
     },
     {
       "name": "Cross corpo 68",
       "url": "https://www.crosscorpos68.fr/",
-      "checkedAt": "2026-12-04",
+      "checkedAt": "2026-12-06",
       "status": "live",
       "scheduled": 5,
       "live": 5
     }
   ],
   "collectionSummary": {
-    "date": "2026-12-04",
+    "date": "2026-12-06",
     "sourcesOk": 4,
     "sourcesTotal": 6,
-    "candidates": 141,
-    "added": 0,
+    "candidates": 142,
+    "added": 2,
     "conflicts": 0,
     "officialWatchOk": 2,
     "officialWatchTotal": 2
