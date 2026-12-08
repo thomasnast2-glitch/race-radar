@@ -2540,20 +2540,20 @@
     }
   ],
   "asOf": "2026-12-06",
-  "runningCheckedAt": "2026-12-07",
+  "runningCheckedAt": "2026-12-08",
   "collectionStatus": [
     {
       "name": "FFA",
       "url": "https://www.athle.fr/base/calendrier",
       "status": "ok",
-      "checkedAt": "2026-12-07",
+      "checkedAt": "2026-12-08",
       "rows": 7,
       "inArea": 2
     },
     {
       "name": "FFA calendrier mensuel",
       "url": "https://www.athle.fr/contenu/tout-le-calendrier-2027/5255",
-      "checkedAt": "2026-12-07",
+      "checkedAt": "2026-12-08",
       "discovered": 0,
       "read": 0,
       "failed": 0,
@@ -2570,7 +2570,7 @@
       "status": "unavailable",
       "regionalRows": 0,
       "areaCandidates": 0,
-      "checkedAt": "2026-12-07",
+      "checkedAt": "2026-12-08",
       "error": "robots.txt interdit la collecte : https://www.athle.fr/bases/liste.aspx?frmbase=calendrier&frmdate1=&frmdate2=&frmdepartement=&frmepreuve=&frmespace=0&frmligue=G-E&frmmode=1&frmniveau=&frmniveaulab=&f"
     },
     {
@@ -2636,27 +2636,27 @@
       },
       "pagesOk": 2,
       "candidates": 123,
-      "checkedAt": "2026-12-07",
+      "checkedAt": "2026-12-08",
       "url": "https://www.alsace-en-courant.com/courses/index_2026.php"
     },
     {
       "name": "Courses 2027 documentees",
       "status": "ok",
-      "checkedAt": "2026-12-07",
+      "checkedAt": "2026-12-08",
       "catalogueSize": 4,
       "new": 0
     },
     {
       "name": "Cross corpo 68",
       "url": "https://www.crosscorpos68.fr/",
-      "checkedAt": "2026-12-07",
+      "checkedAt": "2026-12-08",
       "status": "live",
       "scheduled": 5,
       "live": 5
     }
   ],
   "collectionSummary": {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "sourcesOk": 4,
     "sourcesTotal": 6,
     "candidates": 134,
