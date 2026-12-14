@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-13",
+  "checkedAt": "2026-12-14",
   "conflicts": [],
   "officialCandidates": [],
   "alsaceStatus": {
@@ -8,15 +8,15 @@
       "2026": {
         "status": "ok",
         "rows": 445,
-        "upcoming": 8,
-        "inArea": 6,
+        "upcoming": 5,
+        "inArea": 3,
         "excludedType": 21,
         "unrecognizedCities": [
           "Gaschney",
           "Masevaux"
         ],
         "skippedDates": 0,
-        "candidates": 3
+        "candidates": 2
       },
       "2027": {
         "status": "ok",
@@ -61,8 +61,8 @@
       }
     },
     "pagesOk": 2,
-    "candidates": 123,
-    "checkedAt": "2026-12-13",
+    "candidates": 122,
+    "checkedAt": "2026-12-14",
     "url": "https://www.alsace-en-courant.com/courses/index_2026.php"
   },
   "alsaceDateConflicts": [],
@@ -75,7 +75,7 @@
     "status": "unavailable",
     "regionalRows": 0,
     "areaCandidates": 0,
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "error": "robots.txt interdit la collecte : https://www.athle.fr/bases/liste.aspx?frmbase=calendrier&frmdate1=&frmdate2=&frmdepartement=&frmepreuve=&frmespace=0&frmligue=G-E&frmmode=1&frmniveau=&frmniveaulab=&f"
   }
 }
