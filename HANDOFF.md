@@ -33,6 +33,15 @@ Ajout de `queue: max` dans les trois workflows Pages pour conserver plusieurs
 exécutions en attente, avec une seule publication active. Après intégration,
 suivre les trois nouvelles exécutions jusqu'au succès et relire le site public.
 
+## Disponibilité des artefacts Pages
+
+La [PR n°6](https://github.com/thomasnast2-glitch/race-radar/pull/6) est fusionnée : les trois
+collectes ont pu démarrer sans annulation dans la file. La publication Cyclo a
+ensuite vu zéro artefact après l'upload, puis deux artefacts homonymes à la relance.
+Ajout d'un nom par exécution/tentative et d'une vérification bornée de visibilité
+via l'API GitHub avant les trois déploiements Pages. Après intégration, vérifier
+la publication des trois rubriques et les rapports publics.
+
 ## Évolution publiée : badges, favoris et calendrier
 
 Branche : `codex/reliability-favorite-status-month-calendar`, issue de
