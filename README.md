@@ -13,6 +13,14 @@ Running collecte les calendriers, Cyclo surveille les organisateurs et HYROX rel
 Le tableau « État du radar » présente les dates des rapports et les dernières exécutions GitHub.
 Un contrôle de source réussi ne garantit pas la disponibilité des inscriptions.
 
+Une panne de la FFA ne bloque pas les autres sources ni la publication : les erreurs
+réseau temporaires font l'objet de trois tentatives au maximum. Si la panne persiste,
+les courses existantes sont conservées et le rapport marque la FFA indisponible.
+Le succès du workflow peut donc coexister avec une collecte dégradée, visible dans
+« État du radar ». Une page non reconnue ou un refus d'accès ne sont pas réessayés.
+Les trois workflows de collecte/publication récupèrent `main` au démarrage pour
+éviter de republier un ancien état lors d'une relance historique.
+
 ## Alertes IFTTT
 
 Le secret GitHub `IFTTT_WEBHOOK_URL` conserve la connexion existante à l’événement `race_radar_new`.

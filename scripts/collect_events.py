@@ -15,7 +15,7 @@ from datetime import date, datetime
 from difflib import SequenceMatcher
 from pathlib import Path
 from urllib.request import Request, urlopen
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 from urllib.parse import urljoin, urlsplit, urldefrag, urlencode
 from urllib.robotparser import RobotFileParser
 from datetime import timedelta
@@ -1146,6 +1146,31 @@ def merge_corpo(existing: dict, candidates: list[dict]) -> tuple[int,list[dict]]
     return added,review
 
 
+def collect_primary_ffa(today: date) -> tuple[list[dict], dict]:
+    """Une panne FFA ne doit pas empêcher les autres collectes et leurs rapports."""
+    report = {'name': 'FFA', 'url': SOURCE, 'status': 'unavailable',
+              'checkedAt': today.isoformat(), 'rows': 0, 'inArea': 0}
+    for attempt in range(3):
+        try:
+            html = fetch(SOURCE, check_robots=False)
+            candidates, rows = parse_ffa(html, today)
+            if rows == 0:
+                raise ValueError('FFA : aucune ligne régionale trouvée, format à contrôler')
+            report.update(status='ok', rows=rows, inArea=len(candidates))
+            print(f'FFA : {rows} lignes régionales, {len(candidates)} dans la zone indicative')
+            return candidates, report
+        except Exception as exc:
+            transient = (isinstance(exc, HTTPError) and exc.code in (408, 500, 502, 503, 504)
+                         or isinstance(exc, (TimeoutError, URLError)) and not isinstance(exc, HTTPError))
+            if transient and attempt < 2:
+                time.sleep(2 ** attempt)
+                continue
+            report['error'] = str(exc)[:200]
+            print(f'::warning::FFA inaccessible ou non reconnue : {report["error"]}. '
+                  'Courses existantes conservées ; poursuite des autres sources.')
+            return [], report
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument('--dry-run', action='store_true', help='simuler sans écriture')
@@ -1157,15 +1182,7 @@ def main() -> int:
     today = datetime.now(ZoneInfo('Europe/Paris')).date()
     official_changed = apply_official_events(existing)
     # Ne pas compter comme « sources collectées » les calendriers seulement surveillés.
-    try:
-        html = fetch(SOURCE, check_robots=False)
-        candidates, rows = parse_ffa(html, today)
-        if rows == 0:
-            raise ValueError('FFA : aucune ligne régionale trouvée, format à contrôler')
-        print(f'FFA : {rows} lignes régionales, {len(candidates)} dans la zone indicative')
-    except Exception as ex:
-        print(f'::error::FFA inaccessible ou non reconnue : {ex}. Données conservées.')
-        return 1
+    candidates, ffa_report = collect_primary_ffa(today)
     monthly, month_report = collect_ffa_months(today)
     # Sonde la source FFA officielle longue sans changer les courses du site.
     season_candidates, season_report = probe_ffa_season(today)
@@ -1190,8 +1207,7 @@ def main() -> int:
     existing['running'].sort(key=lambda x: (x['date'], x['name'].lower()))
     existing['runningCheckedAt'] = today.isoformat()
     existing['collectionStatus'] = [
-        {'name':'FFA','url':SOURCE,'status':'ok', 'checkedAt':today.isoformat(),
-         'rows':rows,'inArea':len(candidates)},
+        ffa_report,
         {'name':'FFA calendrier mensuel','url':FFA_SEASON_HUB,
          'checkedAt':today.isoformat(), **month_report},
         {'name':'FFA liste saisonniere (test)','url':season_report['source'],
@@ -1213,7 +1229,7 @@ def main() -> int:
     print(f'2027 VERIFIE : fiches {len(VERIFIED_2027)}, nouveaux {verified_added}, distances completees {verified_updated}, conflits {len(verified_review)}')
     print(f'CROSS CORPO 68 : candidats {len(corpo_candidates)}, nouveaux {corpo_added}, conflits {len(corpo_review)}, statut {corpo_status["status"]}')
     print(f'ALSACE BILAN : pages {alsace_report["pagesOk"]}, candidates {len(alsace_candidates)}, nouveaux {alsace_added}, distances completees {alsace_updated}, conflits {len(alsace_review)}')
-    print(f'BILAN : FFA 1/1, pages mensuelles {month_report["read"]}/{month_report["discovered"]}, candidates {len(candidates)}, nouvelles {added}, conflits {len(review)}')
+    print(f'BILAN : FFA {int(ffa_report["status"] == "ok")}/1, pages mensuelles {month_report["read"]}/{month_report["discovered"]}, candidates {len(candidates)}, nouvelles {added}, conflits {len(review)}')
     print(f"VEILLE : sources officielles {sum(x['status']=='links_found' for x in official)}/{len(official)} ; import officiel complémentaire en attente de validation")
     print(f'EXTRACTION : {len(official_candidates)} candidats officiels a valider ; aucun ajout automatique')
     print('Zone geographique existante conservee sans modification. HYROX : donnees conservees.')
