@@ -73,6 +73,20 @@ attente par défaut et remplace les précédentes, même avec
 pour conserver leurs exécutions en attente tout en publiant une seule à la fois.
 Cette option est décrite dans la [documentation GitHub](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency).
 
+## Visibilité des artefacts Pages et relances
+
+La [PR n°6](https://github.com/thomasnast2-glitch/race-radar/pull/6) corrige la file et a permis
+aux trois collectes de démarrer. Les publications Running et HYROX ont réussi.
+La [collecte Cyclo](https://github.com/thomasnast2-glitch/race-radar/actions/runs/49758626677)
+a enregistré ses données, mais la publication a vu zéro artefact immédiatement
+après l'upload. La relance en a vu deux sous le même nom.
+
+Les trois workflows utilisent maintenant un nom contenant l'identifiant de
+l'exécution et le numéro de tentative. Une étape vérifie la visibilité de cet
+artefact via l'API GitHub, au maximum dix fois espacées de deux secondes, avant
+le déploiement. L'échec reste explicite si l'artefact demeure indisponible.
+Le droit `actions: read` permet uniquement cette lecture des métadonnées.
+
 ## Limites et suite
 
 Les pannes des sites sources et du service Pages restent possibles. Le succès

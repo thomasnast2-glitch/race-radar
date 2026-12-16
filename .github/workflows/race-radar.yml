@@ -24,9 +24,13 @@ on:
       - '.github/workflows/race-radar.yml'
 
 permissions:
+  actions: read
   contents: write
   pages: write
   id-token: write
+
+env:
+  PAGES_ARTIFACT: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
 
 concurrency:
   group: race-radar-pages
@@ -92,8 +96,29 @@ jobs:
       - name: Charger le site
         uses: actions/upload-pages-artifact@v4
         with:
+          name: ${{ env.PAGES_ARTIFACT }}
           path: '.'
+
+      - name: Attendre la disponibilite de l'artefact Pages
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const name = process.env.PAGES_ARTIFACT;
+            for (let attempt = 0; attempt < 10; attempt++) {
+              const {data} = await github.rest.actions.listWorkflowRunArtifacts({
+                ...context.repo, run_id: context.runId, name
+              });
+              if (data.artifacts.some(artifact => artifact.name === name && !artifact.expired)) {
+                core.info('Artefact Pages disponible : ' + name);
+                return;
+              }
+              core.info('Artefact Pages pas encore visible, nouvelle verification...');
+              await new Promise(resolve => setTimeout(resolve, 2000));
+            }
+            core.setFailed('Artefact Pages indisponible apres 10 verifications : ' + name);
 
       - name: Publier le site
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ env.PAGES_ARTIFACT }}
