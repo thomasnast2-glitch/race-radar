@@ -1,6 +1,27 @@
 # Passation — RACE//RADAR
 
-Dernière mise à jour : 22 novembre 2026, Europe/Paris.
+Dernière mise à jour : 16 décembre 2026, Europe/Paris.
+
+## Audit et corrections locales du 16 décembre
+
+Voir [AUDIT.md](AUDIT.md) pour les journaux et la portée de l'audit.
+Les échecs Running des 1er et 5 décembre viennent d'une erreur 500 et d'un timeout
+FFA : le collecteur interrompait alors toutes les autres sources. Il réessaie
+maintenant les pannes temporaires (trois tentatives au maximum) puis continue
+avec un rapport FFA indisponible, visible dans l'état du radar. Les courses
+existantes restent conservées ; les sources complémentaires peuvent importer.
+
+Les trois workflows de collecte/publication récupèrent explicitement `main`
+pour limiter les conflits sur les rapports lors des relances historiques.
+Node 22 est installé explicitement dans le workflow Running.
+Validation : 26 tests Python sous tests/, 16 à la racine (certains communs),
+15 tests JavaScript et 11 scénarios navigateur réussis. Six nouvelles régressions
+couvrent les pannes FFA et la poursuite de la collecte, sans réseau ni alerte réelle.
+
+Les modifications antérieures présentes dans le dossier ont été conservées.
+Au terme de cet audit initial, ces corrections étaient locales, sans déploiement.
+Intégration et publication ensuite autorisées. Démarrer une nouvelle exécution
+Actions ; une ancienne exécution conserve sa version historique du workflow.
 
 ## Évolution publiée : badges, favoris et calendrier
 
