@@ -758,7 +758,180 @@ def parse_alsace(html: str, year: int, today: date) -> tuple[list[dict], dict]:
         if zone is None:
             stats['unrecognizedCities'].add(city)
             continue
-        name = re.sub(r'\s+', ' ', cols[3].get_text('…2194 tokens truncated…, 'end': '2027-04-25', 'kind': 'Trail',
+        name = re.sub(r'\s+', ' ', cols[3].get_text(' ', strip=True)).strip()
+        if not 5 <= len(name) <= 155 or 'annul' in normalized(name):
+            continue
+        stats['inArea'] += 1
+        dist_raw = cols[4].get_text(' ', strip=True).replace(',', '.')
+        try:
+            dist = float(dist_raw) if re.fullmatch(r'\d+(?:\.\d+)?', dist_raw) else None
+        except ValueError:
+            dist = None
+        if dist is not None and not (0.1 <= dist <= 350):
+            dist = None
+        link = cols[3].find('a', href=True)
+        href = urljoin(ALSACE_URL.format(year=year), link['href']) if link else ALSACE_URL.format(year=year)
+        if urlsplit(href).scheme not in ('http','https'):
+            href = ALSACE_URL.format(year=year)
+        basename = alsace_base_name(name)
+        key = (normalized(basename), normalized(city), race_date.isoformat())
+        if key not in grouped:
+            digest = hashlib.sha256('|'.join(key).encode()).hexdigest()[:12]
+            grouped[key] = {
+                'id':'aec-'+digest, 'name':basename, 'city':city,
+                'date':race_date.isoformat(), 'end':race_date.isoformat(),
+                'kind':kind, 'dist':[], 'zone':zone, 'source':href,
+                'certainty':'à vérifier', 'country':'FR',
+            }
+        current = grouped[key]
+        if dist is not None and dist not in current['dist']:
+            current['dist'].append(dist)
+        # Si au moins un des formats est trail, privilégier cette catégorie.
+        if kind == 'Trail':
+            current['kind'] = 'Trail'
+    for item in grouped.values():
+        item['dist'].sort()
+    stats['candidates'] = len(grouped)
+    stats['unrecognizedCities'] = sorted(stats['unrecognizedCities'])[:30]
+    return list(grouped.values()), stats
+
+
+def collect_alsace(today: date) -> tuple[list[dict], dict]:
+    """Maximum deux pages par jour, robots.txt contrôlé via fetch() : pas de contournement."""
+    years = [today.year]
+    if today.month >= 9:
+        years.append(today.year + 1)
+    report = {'status':'unavailable', 'years':{}, 'pagesOk':0,
+              'candidates':0, 'checkedAt':today.isoformat(),
+              'url':ALSACE_URL.format(year=today.year)}
+    out = {}
+    for year in years:
+        url = ALSACE_URL.format(year=year)
+        try:
+            html = fetch(url, check_robots=True)
+            items, stats = parse_alsace(html, year, today)
+            report['years'][str(year)] = {'status':'ok', **stats}
+            report['pagesOk'] += 1
+            for item in items:
+                out[(normalized(item['name']),normalized(item['city']),item['date'])] = item
+            print(f"ALSACE {year} : lignes {stats['rows']}, a venir {stats['upcoming']}, zone indicative {stats['inArea']}, evenements {stats['candidates']}")
+        except HTTPError as exc:
+            # Le calendrier de l'année suivante peut ne pas être encore publié.
+            status = 'non_published' if exc.code in (404,410) else 'error'
+            report['years'][str(year)] = {'status': status, 'error': f'HTTP {exc.code}'}
+            print(f"ALSACE {year} : {status} (HTTP {exc.code}), aucune date extrapolee")
+        except Exception as exc:
+            report['years'][str(year)] = {'status':'error','error':str(exc)[:200]}
+            print(f'::warning::ALSACE {year} : {str(exc)[:170]}')
+    report['candidates'] = len(out)
+    report['status'] = 'ok' if report['pagesOk'] == len(years) else 'partial' if report['pagesOk'] else 'unavailable'
+    return list(out.values()), report
+
+
+def different_race_variant(a: dict, b: dict) -> bool:
+    """Les distances nommées et courses UTMB distinctes ne sont pas des doublons."""
+    def variant(event):
+        name = normalized(event.get('name', ''))
+        for marker in ('celtes', 'pelerins', 'chevaliers', 'paiens'):
+            if re.search(r'\b' + marker + r'\b', name):
+                return 'utmb:' + marker
+        distance = re.search(r'\b(\d+(?:[.,]\d+)?)\s*km\b', name)
+        if distance:
+            return 'km:' + distance.group(1).replace(',', '.')
+        if 'semi marathon' in name:
+            return 'semi'
+        if re.search(r'\bmarathon\b', name):
+            return 'marathon'
+        return None
+    av, bv = variant(a), variant(b)
+    return av is not None and bv is not None and av != bv
+
+
+def overlapping_dates(a: dict, b: dict) -> bool:
+    return max(a['date'], b['date']) <= min(a.get('end') or a['date'], b.get('end') or b['date'])
+
+
+def apply_official_events(existing: dict) -> int:
+    """Réappliquer les vérifications officielles explicites, sans changer les IDs."""
+    registry = json.loads((Path(__file__).resolve().parents[1] / 'official_events.json').read_text(encoding='utf-8'))
+    by_id = {event['id']: event for event in existing['running']}
+    changed = 0
+    for original in registry['events']:
+        item = dict(original)
+        if not item.get('verified_at') or not item['source'].startswith('https://'):
+            raise ValueError('Vérification officielle incomplète')
+        if date.fromisoformat(item['end']) < date.fromisoformat(item['date']):
+            raise ValueError('Intervalle officiel invalide')
+        current = by_id.get(item['id'])
+        if current is None:
+            existing['running'].append(item)
+            by_id[item['id']] = item
+            changed += 1
+        elif any(current.get(key) != value for key, value in item.items()):
+            current.update(item)
+            changed += 1
+    return changed
+
+
+def equivalent_alsace(a: dict, b: dict) -> bool:
+    """Une course existante le même jour et dans la même ville peut regrouper les formats."""
+    if not overlapping_dates(a, b) or normalized(a.get('city','')) != normalized(b.get('city','')) or different_race_variant(a, b):
+        return False
+    an = re.sub(r'^(?:le|la|les|l) ', '', normalized(alsace_base_name(a.get('name',''))))
+    bn = re.sub(r'^(?:le|la|les|l) ', '', normalized(alsace_base_name(b.get('name',''))))
+    if an == bn:
+        return True
+    if min(len(an), len(bn)) >= 9 and (an.startswith(bn) or bn.startswith(an)):
+        return True
+    return SequenceMatcher(None, an, bn).ratio() >= 0.77
+
+
+def merge_alsace(existing: dict, candidates: list[dict]) -> tuple[int, int, list[dict]]:
+    """Ne pas écraser une course existante ; dates contradictoires mises en revue."""
+    added, updated = 0, 0
+    review = []
+    for item in candidates:
+        match = next((e for e in existing['running'] if equivalent_alsace(e,item)), None)
+        if match:
+            if match.get('source_type') == 'official':
+                continue  # Une source secondaire ne remplace pas les distances vérifiées.
+            before = set(match.get('dist') or [])
+            incoming = set(item['dist'])
+            named_format = r'\b(?:semi marathon|marathon|\d+(?: \d+)?\s*km)\b'
+            specific = all(re.search(named_format, normalized(event['name'])) for event in (match, item))
+            # Une fiche intitulée « Semi-marathon » doit garder ses distances propres,
+            # même si une ancienne fusion y avait ajouté le 10 km et le marathon.
+            match['dist'] = sorted(incoming if specific and incoming else before | incoming)
+            if set(match['dist']) != before:
+                updated += 1
+            continue
+        clash = next((e for e in existing['running'] if is_conflicting_date(e,item)), None)
+        if clash:
+            review.append({'candidate':item, 'existing_id':clash['id'], 'reason':'dates contradictoires'})
+            continue
+        existing['running'].append(item)
+        added += 1
+    return added, updated, review
+
+
+
+# V9 : evenements 2027 verifies manuellement au 31/10/2026.
+# Ce petit noyau permet d'enrichir la saison tant que le calendrier
+# Alsace en courant 2027 n'est pas disponible. Ne pas extrapoler de dates
+# depuis 2026, ne pas interroger Miles Republic (HTTP 429).
+# Ces fiches datées ont une URL de provenance consultable ; les courses
+# non confirmees par l'organisateur restent marquees "a verifier".
+VERIFIED_2027 = (
+    {
+        'name': 'Les Foulées du Schiebenberg', 'city': 'Dinsheim-sur-Bruche',
+        'date': '2027-04-10', 'end': '2027-04-10', 'kind': 'Nature',
+        'dist': [5, 10, 20], 'zone': 'nord',
+        'source': 'https://www.le-sportif.com/calendrier/232473/foulees-du-schiebenberg-2027-dinsheim-sur-bruche/course-a-pied-sur-route/',
+        'certainty': 'à vérifier', 'country': 'FR',
+    },
+    {
+        'name': 'Trail du Grand Ballon — Printanière', 'city': 'Le Markstein',
+        'date': '2027-04-24', 'end': '2027-04-25', 'kind': 'Trail',
         'dist': [25.2, 35.5, 46.3, 59.2, 79.9], 'zone': 'sud',
         'source': 'https://grandballon.com/sportevents/trail-du-grand-ballon-spring/fr',
         'certainty': 'confirmée', 'country': 'FR',
