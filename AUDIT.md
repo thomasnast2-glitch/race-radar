@@ -59,10 +59,24 @@ Les dépendances Python de vérification ont été installées dans un dossier
 temporaire. Les tests navigateur ont utilisé le Playwright du runtime et un
 Chrome isolé, sans installation npm supplémentaire dans le projet.
 
+## Publication et file de publication commune
+
+La [PR n°5](https://github.com/thomasnast2-glitch/race-radar/pull/5) a été fusionnée.
+La [mise à jour Running](https://github.com/thomasnast2-glitch/race-radar/actions/runs/49757828415)
+et la [veille HYROX](https://github.com/thomasnast2-glitch/race-radar/actions/runs/49757828038)
+ont réussi, publication Pages comprise.
+
+La [veille Cyclo annulée](https://github.com/thomasnast2-glitch/race-radar/actions/runs/49757828024)
+a révélé un autre défaut : le groupe commun conserve une seule exécution en
+attente par défaut et remplace les précédentes, même avec
+`cancel-in-progress: false`. Les trois workflows ajoutent donc `queue: max`
+pour conserver leurs exécutions en attente tout en publiant une seule à la fois.
+Cette option est décrite dans la [documentation GitHub](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency).
+
 ## Limites et suite
 
 Les pannes des sites sources et du service Pages restent possibles. Le succès
 technique de la publication ne garantit ni une collecte exhaustive ni des places
 disponibles. L'audit ne reconfirme pas les dates de chaque organisateur.
-L'intégration sur GitHub puis une nouvelle exécution Actions restent nécessaires
-pour que le site public bénéficie de ces corrections.
+Le suivi des nouvelles exécutions après intégration confirme la publication et
+l'absence d'annulation des collectes placées dans la file commune.
