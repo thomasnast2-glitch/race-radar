@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-14",
+  "checkedAt": "2026-12-16",
   "conflicts": [],
   "officialCandidates": [],
   "alsaceStatus": {
@@ -62,7 +62,7 @@
     },
     "pagesOk": 2,
     "candidates": 122,
-    "checkedAt": "2026-12-14",
+    "checkedAt": "2026-12-16",
     "url": "https://www.alsace-en-courant.com/courses/index_2026.php"
   },
   "alsaceDateConflicts": [],
@@ -75,7 +75,7 @@
     "status": "unavailable",
     "regionalRows": 0,
     "areaCandidates": 0,
-    "checkedAt": "2026-12-14",
+    "checkedAt": "2026-12-16",
     "error": "robots.txt interdit la collecte : https://www.athle.fr/bases/liste.aspx?frmbase=calendrier&frmdate1=&frmdate2=&frmdepartement=&frmepreuve=&frmespace=0&frmligue=G-E&frmmode=1&frmniveau=&frmniveaulab=&f"
   }
 }
