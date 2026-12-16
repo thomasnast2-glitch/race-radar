@@ -23,6 +23,16 @@ Au terme de cet audit initial, ces corrections étaient locales, sans déploieme
 Intégration et publication ensuite autorisées. Démarrer une nouvelle exécution
 Actions ; une ancienne exécution conserve sa version historique du workflow.
 
+## Publication des corrections et conservation de la file
+
+La [PR n°5](https://github.com/thomasnast2-glitch/race-radar/pull/5) est fusionnée.
+[Running](https://github.com/thomasnast2-glitch/race-radar/actions/runs/49757828415) et
+[HYROX](https://github.com/thomasnast2-glitch/race-radar/actions/runs/49757828038) ont réussi,
+publication comprise. Cyclo a été annulée avant démarrage par le groupe commun.
+Ajout de `queue: max` dans les trois workflows Pages pour conserver plusieurs
+exécutions en attente, avec une seule publication active. Après intégration,
+suivre les trois nouvelles exécutions jusqu'au succès et relire le site public.
+
 ## Évolution publiée : badges, favoris et calendrier
 
 Branche : `codex/reliability-favorite-status-month-calendar`, issue de
