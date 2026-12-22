@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2026-12-21",
+  "checkedAt": "2026-12-22",
   "sources": [
     {
       "name": "CDR67",
       "url": "https://running67.fr/running.html",
       "status": "links_found",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "links": [
         {
           "url": "https://running67.fr/running.html",
@@ -63,7 +63,7 @@
       "name": "CDA68",
       "url": "https://cd68.athle.fr/asp.net/espaces.html/html.aspx?id=45230",
       "status": "links_found",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "links": [
         {
           "url": "http://cd68.athle.fr/asp.net/espaces.html/html.aspx?id=48155",
@@ -121,14 +121,14 @@
           "format": "document"
         },
         {
-          "url": "https://cd68.athle.fr/upload/ssites/001499/competitions/calendrier_hors_stade.xlsx",
-          "label": "document",
+          "url": "https://cd68.athle.fr/upload/ssites/001499/documents_officiels/tutoriel_detaille_inscription_calendrier_cda68.pdf",
+          "label": "Tutoriel inscription d'une manifestation running",
           "format": "document"
         },
         {
-          "url": "https://cd68.athle.fr/upload/ssites/001499/competitions/calendrier_running_2026.xlsx",
-          "label": "document",
-          "format": "document"
+          "url": "https://cd68.athle.fr/upload/ssites/001499/documents_officiels/cdr/demande_competition_running.docx",
+          "label": "Dossier d'inscription",
+          "format": "page"
         },
         {
           "url": "https://cd68.athle.fr/upload/ssites/001499/competitions/calendrier_2027_courses_hors_stade_haut-rhin.pdf",
