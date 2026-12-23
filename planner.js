@@ -8,12 +8,12 @@ function reliabilityBadge(e){
   return `<div class="reliability ${r.verified?'verified':'unverified'}"><span>${r.verified?'✓':'◌'} ${r.label}</span>${r.date?`<small>Vérifié le ${safe(formatDate(r.date))}</small>`:''}</div>`;
 }
 function favoriteStatusControl(e){
-  if(!favoriteIds.has(e.id))return '';
-  const current=RacePlanner.statusFor(favoriteStatuses,e.id);
+  if(!hasFavorite(e.id))return '';
+  const current=RacePlanner.savedStatus(favoriteStatuses,e.id,EVENT_ALIASES);
   return `<label class="favorite-status">Ton statut<select data-favorite-status="${safe(e.id)}" aria-label="Statut pour ${safe(e.name)}">${Object.entries(RacePlanner.STATUSES).map(([v,label])=>`<option value="${v}" ${v===current?'selected':''}>${label}</option>`).join('')}</select></label>`;
 }
 function persistFavoriteStatus(id,status){
-  if(!favoriteIds.has(id)||!Object.hasOwn(RacePlanner.STATUSES,status))return;
+  if(!hasFavorite(id)||!Object.hasOwn(RacePlanner.STATUSES,status))return;
   favoriteStatuses[id]=status;
   try{localStorage.setItem(STATUS_KEY,JSON.stringify(favoriteStatuses));}
   catch(_){$('planner-feedback').textContent='Ce navigateur ne permet pas d’enregistrer les statuts. Ils restent disponibles pendant cette visite.';}
@@ -23,7 +23,7 @@ function persistFavoriteStatus(id,status){
 }
 function detailPlanner(e){
   const r=RacePlanner.reliability(e);
-  return `<section class="detail-planner" aria-label="Fiabilité et favoris">${reliabilityBadge(e)}${r.source?`<a class="reliability-source" href="${safe(r.source)}" target="_blank" rel="noopener noreferrer">Source de la vérification ↗</a>`:'<p class="note">Les informations de cette course restent à confirmer auprès de l’organisateur.</p>'}<p class="note">La vérification de la date et du format ne garantit pas des places disponibles.</p><div id="detail-favorite">${favoriteIds.has(e.id)?favoriteStatusControl(e):`<button class="pill-btn primary" data-add-favorite="${safe(e.id)}">♡ Ajouter aux favoris</button>`}</div><p class="note">Ton statut est un choix personnel, conservé dans ce navigateur. Il ne réalise aucune inscription.</p></section>`;
+  return `<section class="detail-planner" aria-label="Fiabilité et favoris">${reliabilityBadge(e)}${r.source?`<a class="reliability-source" href="${safe(r.source)}" target="_blank" rel="noopener noreferrer">Source de la vérification ↗</a>`:'<p class="note">Les informations de cette course restent à confirmer auprès de l’organisateur.</p>'}<p class="note">La vérification de la date et du format ne garantit pas des places disponibles.</p><div id="detail-favorite">${hasFavorite(e.id)?favoriteStatusControl(e):`<button class="pill-btn primary" data-add-favorite="${safe(e.id)}">♡ Ajouter aux favoris</button>`}</div><p class="note">Ton statut est un choix personnel, conservé dans ce navigateur. Il ne réalise aucune inscription.</p></section>`;
 }
 function refreshDetailFavorite(){
   if(!detailsDialog.open||!detailEventId)return;
@@ -36,7 +36,7 @@ document.addEventListener('change',event=>{
 });
 document.addEventListener('click',event=>{
   const add=event.target.closest('[data-add-favorite]');
-  if(add&&!favoriteIds.has(add.dataset.addFavorite)){
+  if(add&&!hasFavorite(add.dataset.addFavorite)){
     toggleFavorite(add.dataset.addFavorite);refreshDetailFavorite();
     $('detail-favorite')?.querySelector('select')?.focus();
   }
@@ -64,12 +64,12 @@ function calendarEvents(){
   const scope=$('calendar-scope').value;
   const groups=[['running',DATA.running],['hyrox',DATA.hyrox],['cycling',CYCLING.cycling]];
   return groups.flatMap(([sport,events])=>scope==='all'||scope==='favorites'||scope===sport?events.map(e=>({...e,sport})):[])
-    .filter(e=>scope!=='favorites'||favoriteIds.has(e.id))
+    .filter(e=>scope!=='favorites'||hasFavorite(e.id))
     .sort((a,b)=>a.name.localeCompare(b.name,'fr'));
 }
 function calendarEventButton(e){
   const label={running:'Running',hyrox:'HYROX',cycling:'Cyclo'}[e.sport];
-  const status=favoriteIds.has(e.id)?RacePlanner.STATUSES[RacePlanner.statusFor(favoriteStatuses,e.id)]:'';
+  const status=hasFavorite(e.id)?RacePlanner.STATUSES[RacePlanner.savedStatus(favoriteStatuses,e.id,EVENT_ALIASES)]:'';
   return `<button class="calendar-event ${e.sport==='hyrox'?'hyrox-card':e.sport==='cycling'?'cycling-card':''}" data-calendar-event="${safe(e.id)}" aria-haspopup="dialog" aria-controls="event-dialog"><span class="calendar-sport">${label}</span><strong>${safe(e.name)}</strong><span>${safe(e.city)}</span>${status?`<span class="calendar-favorite">♡ ${status}</span>`:''}<span class="calendar-certainty">${RacePlanner.reliability(e).verified?'✓ Vérifié':'◌ À confirmer'}</span></button>`;
 }
 function renderMonthlyCalendar(){
@@ -80,7 +80,7 @@ function renderMonthlyCalendar(){
   const offset=(first.getUTCDay()+6)%7;
   const today=String(TODAY.getFullYear())+'-'+String(TODAY.getMonth()+1).padStart(2,'0')+'-'+String(TODAY.getDate()).padStart(2,'0');
   const count=new Set(days.flatMap(d=>d.events.map(e=>e.id))).size;
-  $('calendar-summary').textContent=`${count} événement${count>1?'s':''} ce mois-ci · les épreuves sur plusieurs jours figurent chaque jour concerné.`;
+  $('calendar-summary').textContent=`${count} événement${count>1?'s':''} ce mois-ci · les épreuves sur plusieurs jours figurent chaque jour concerné.`+(eventsLoadError||cyclingLoadError?' Données partielles : une source est indisponible.':!eventsLoaded||!cyclingLoaded?' Chargement des autres disciplines…':'');
   $('calendar-days').innerHTML='<div class="calendar-padding" aria-hidden="true"></div>'.repeat(offset)+days.map(day=>`<section class="calendar-day ${day.events.length?'':'empty'} ${day.date===today?'today':''}" aria-label="${safe(formatDate(day.date))}"><h3><time datetime="${day.date}" ${day.date===today?'aria-current="date"':''}><span class="desktop-day">${new Date(day.date+'T12:00:00').getDate()}</span><span class="mobile-day">${new Date(day.date+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</span></time>${day.date===today?'<span class="today-label">Aujourd’hui</span>':''}</h3>${day.events.map(calendarEventButton).join('')}</section>`).join('');
   $('calendar-empty').classList.toggle('hide',count>0);
   const undated=events.filter(e=>!RacePlanner.date(e.date));

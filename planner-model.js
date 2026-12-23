@@ -25,6 +25,19 @@
     }catch(_){return Object.create(null);}
   }
   function statusFor(statuses,id){return Object.hasOwn(STATUSES,statuses[id])?statuses[id]:'interested';}
+  // Les doublons sont conservés dans le JSON ; les anciens identifiants restent utilisables.
+  function eventAliases(events){
+    const active=new Set(events.filter(e=>!e.duplicate_of).map(e=>e.id));
+    return new Map(events.filter(e=>e.duplicate_of && active.has(e.duplicate_of))
+      .map(e=>[e.id,e.duplicate_of]));
+  }
+  function canonicalId(id,aliases){return aliases.get(id)||id;}
+  function favoriteKeys(id,aliases){return [id,...[...aliases].filter(([,target])=>target===id).map(([key])=>key)];}
+  function isFavorite(ids,id,aliases){return favoriteKeys(canonicalId(id,aliases),aliases).some(key=>ids.has(key));}
+  function savedStatus(statuses,id,aliases){
+    const key=favoriteKeys(canonicalId(id,aliases),aliases).find(key=>Object.hasOwn(STATUSES,statuses[key]));
+    return statusFor(statuses,key);
+  }
   function shiftMonth(month,offset){
     if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(month))return null;
     const [year,m]=month.split('-').map(Number),d=new Date(Date.UTC(year,m-1+offset,1,12));
@@ -44,6 +57,6 @@
     }
     return rows;
   }
-  const api={STATUSES,date,httpURL,reliability,readStatuses,statusFor,shiftMonth,monthDays};
+  const api={STATUSES,date,httpURL,reliability,readStatuses,statusFor,eventAliases,canonicalId,favoriteKeys,isFavorite,savedStatus,shiftMonth,monthDays};
   if(typeof module==='object'&&module.exports)module.exports=api;else root.RacePlanner=api;
 })(globalThis);

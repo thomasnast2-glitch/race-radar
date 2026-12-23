@@ -20,6 +20,7 @@ function openDetails(id,opener){
   const date=e.date?dateRange({...e,end:e.end||e.date}):(e.date_hint||'Date à confirmer');
   const meta=[['Date',date],['Ville',e.city],['Discipline',hy?'HYROX':e.kind||'Non renseignée']];
   if(Array.isArray(e.formats)&&e.formats.length)meta.push(['Formats et jours',e.formats.map(f=>`${f.name} : ${formatDate(f.date)} · ${f.distanceKm} km`).join(' ; ')]);
+  if(e.distance_note)meta.push(['Distances individuelles et équipe',e.distance_note]);
   let rows=[];
   if(hy){
     const record=PRICING.events?.[id];
@@ -31,7 +32,7 @@ function openDetails(id,opener){
     rows=RacePricing.distances(e).map(d=>`<li><strong>${safe(String(d).replace('.',','))} km</strong><div>${priceMarkup(RacePricing.price(e,d,bike?'cycling':'running',PRICING))}</div></li>`);
   }
   const link=RacePricing.sourceURL(hy?e.url:e.source);
-  $('details-content').innerHTML=`<dl class="details-meta">${meta.map(([k,v])=>`<div><dt>${k}</dt><dd>${safe(v)}</dd></div>`).join('')}</dl><h3>${hy?'Tarifs par catégorie':'Distances et inscriptions'}</h3>${rows.length?`<ul class="price-list">${rows.join('')}</ul>`:`<p>${hy?'Tarif à consulter sur la billetterie officielle':'Distances non renseignées. Tarif à vérifier auprès de l’organisateur'}</p>`}${!hy?'<p class="note">Les estimations sont indicatives et non officielles. Les options, frais et vagues tarifaires peuvent faire varier le prix. Confirme le montant auprès de l’organisateur.</p>':''}${pricingUnavailable?'<p class="note">Les tarifs vérifiés sont momentanément indisponibles.</p>':''}${detailPlanner(e)}${link?`<a class="pill-btn primary details-link" href="${safe(link)}" target="_blank" rel="noopener noreferrer">${hy?'Billetterie officielle':'Site organisateur / inscription'} ↗</a>`:''}`;
+  $('details-content').innerHTML=`<dl class="details-meta">${meta.map(([k,v])=>`<div><dt>${k}</dt><dd>${safe(v)}</dd></div>`).join('')}</dl><h3>${hy?'Tarifs par catégorie':'Distances et inscriptions'}</h3>${rows.length?`<ul class="price-list">${rows.join('')}</ul>`:`<p>${hy?'Tarif à consulter sur la billetterie officielle':e.relay?'Tarif du relais à vérifier auprès de l’organisateur':'Distances non renseignées. Tarif à vérifier auprès de l’organisateur'}</p>`}${!hy?'<p class="note">Les estimations sont indicatives et non officielles. Les options, frais et vagues tarifaires peuvent faire varier le prix. Confirme le montant auprès de l’organisateur.</p>':''}${pricingUnavailable?'<p class="note">Les tarifs vérifiés sont momentanément indisponibles.</p>':''}${detailPlanner(e)}${link?`<a class="pill-btn primary details-link" href="${safe(link)}" target="_blank" rel="noopener noreferrer">${hy?'Billetterie officielle':'Site organisateur / inscription'} ↗</a>`:''}`;
   if(!detailsDialog.open){detailsDialog.showModal();$('details-close').focus();}
 }
 $('results').addEventListener('click',event=>{
