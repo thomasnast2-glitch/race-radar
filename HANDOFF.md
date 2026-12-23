@@ -1,6 +1,15 @@
 # Passation — RACE//RADAR
 
-Dernière mise à jour : 16 décembre 2026, Europe/Paris.
+Dernière mise à jour : 23 décembre 2026, Europe/Paris.
+
+## Audit ciblé du 23 décembre — corrections préparées
+
+- Contrôle GitHub : les 20 dernières exécutions du 20 au 22 décembre ont toutes réussi (Running, Cyclo, HYROX et IFTTT). Le site public charge les trois catalogues (153 fiches Running brutes, 9 HYROX, 16 Cyclo avant la correction). Les deux sondes FFA indisponibles restent affichées ; pas de contournement de robots.txt.
+- Anomalie reproduite : les Foulées du Schiebenberg étaient affichées les 10 et 24 avril 2027. La [fiche fédérale officielle](https://www.athle.fr/competitions/les-foulees-du-schiebenberg/350813) du CAP Dinsheim confirme le **24 avril 2027** et les formats 5/10/20 km. Correction de la fiche canonique `v27-5245edf198a1`, source et date dans le registre officiel ; fiche `aec-5bcd18ebc4dc` conservée comme alias `duplicate_of` (aucun ID supprimé). Favoris et statuts anciens résolus vers la fiche canonique sans réécriture au chargement ; les divergences de dates exactes jusqu'à 21 jours pour le même nom/lieu/année vont en revue, non en fusion automatique. Les sources secondaires ne modifient pas les distances de la fiche officielle.
+- Données officielles supplémentaires : Corrida de Kientzheim 3,3/6,9 km (le relais Schangala demeure distinct et ses 6,9 km sont totaux équipe) ; Petit Ballon 12/23/42/53 km ; Ekiden Strasbourg classé Route, distances individuelles des relayeurs 5/7,195/10/15 km, totaux équipe explicités et non utilisés pour le filtre individuel. Sources organisateurs : https://www.csl-neuf-brisach-athletisme.fr/Evenements/Corrida_Jean_Ritzenthaler.php ; https://www.trailpetitballon.fr/programme/ ; https://ekidenstrasbourg.eu/lepreuve/. Aucun nouvel identifiant ni inscription.
+- Interface : distinguer la date de modification des données du dernier contrôle (Cyclo affichait « vérifiées au 26/11 » malgré le contrôle du 22/12). Un échec de lecture Running/HYROX ne masque pas une rubrique Cyclo fonctionnelle ; le message d'erreur persiste à la navigation et permet de réessayer. Le calendrier se réactualise dès le chargement Cyclo. Les distances absentes affichent « Distance à confirmer » au lieu de « km » vide.
+- Tests ciblés locaux, sans réseau ni notifications : 5 scénarios JS et 3 scénarios Python réussis. CI complète demandée sur la branche avant publication. Le conteneur local n'a pas beautifulsoup4 ; la suite Python intégrale est exécutée par CI.
+- Aucune fréquence de collecte ni destination d'alerte modifiée, aucun historique des alertes effacé. La réception réelle sur le téléphone ne peut pas être garantie par l'état GitHub. Les communes hors sélection manuelle et les sources secondaires limitées ne sont pas ajoutées sans validation de périmètre.
 
 ## Audit et corrections locales du 16 décembre
 

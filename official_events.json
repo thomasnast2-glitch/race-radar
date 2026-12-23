@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "description": "Dates et formats vérifiés sur les pages des organisateurs le 22 novembre 2026 ; les disponibilités d'inscription ne sont pas déduites de ces dates.",
+  "description": "Dates et formats vérifiés sur les sites des organisateurs ou calendriers fédéraux officiels ; les disponibilités d'inscription ne sont pas déduites de ces dates.",
   "events": [
     {
       "id": "r17",
@@ -145,6 +145,127 @@
       "country": "FR",
       "source_type": "official",
       "verified_at": "2026-11-22"
+    },
+    {
+      "name": "Les Foulées du Schiebenberg",
+      "city": "Dinsheim-sur-Bruche",
+      "date": "2027-04-24",
+      "end": "2027-04-24",
+      "kind": "Nature",
+      "dist": [
+        5,
+        10,
+        20
+      ],
+      "zone": "nord",
+      "source": "https://www.athle.fr/competitions/les-foulees-du-schiebenberg/350813",
+      "certainty": "confirmée",
+      "country": "FR",
+      "id": "v27-5245edf198a1",
+      "source_type": "official",
+      "verified_at": "2026-12-23",
+      "previous_date": "2027-04-10"
+    },
+    {
+      "id": "r15",
+      "name": "Corrida Jean Ritzenthaler",
+      "city": "Kientzheim",
+      "date": "2026-12-27",
+      "end": "2026-12-27",
+      "kind": "Route",
+      "dist": [
+        3.3,
+        6.9
+      ],
+      "zone": "centre",
+      "source": "https://www.csl-neuf-brisach-athletisme.fr/Evenements/Corrida_Jean_Ritzenthaler.php",
+      "certainty": "confirmée",
+      "country": "FR",
+      "source_type": "official",
+      "verified_at": "2026-12-23"
+    },
+    {
+      "id": "r19",
+      "name": "Trail du Petit Ballon",
+      "city": "Rouffach",
+      "date": "2027-03-14",
+      "end": "2027-03-14",
+      "kind": "Trail",
+      "dist": [
+        12,
+        23,
+        42,
+        53
+      ],
+      "zone": "sud",
+      "source": "https://www.trailpetitballon.fr/programme/",
+      "certainty": "confirmée",
+      "country": "FR",
+      "source_type": "official",
+      "verified_at": "2026-12-23"
+    },
+    {
+      "id": "aec-4dadb85de599",
+      "name": "Ekiden de Strasbourg",
+      "city": "Strasbourg",
+      "date": "2027-04-04",
+      "end": "2027-04-04",
+      "kind": "Route",
+      "dist": [
+        5,
+        7.195,
+        10,
+        15
+      ],
+      "zone": "nord",
+      "source": "https://ekidenstrasbourg.eu/lepreuve/",
+      "certainty": "confirmée",
+      "country": "FR",
+      "relay": true,
+      "distance_note": "Relais individuels à 4/6 : 5, 7,195, 10 ou 15 km selon le format. Marathon 42,195 km au total en équipe de 4 ou 6. Duo 20 km au total, 4 tours de 5 km dans l’ordre choisi.",
+      "formats": [
+        {
+          "name": "Relais à 6 — total équipe",
+          "date": "2027-04-04",
+          "distanceKm": 42.195
+        },
+        {
+          "name": "Relais à 4 — total équipe",
+          "date": "2027-04-04",
+          "distanceKm": 42.195
+        },
+        {
+          "name": "Duo — total équipe",
+          "date": "2027-04-04",
+          "distanceKm": 20
+        }
+      ],
+      "source_type": "official",
+      "verified_at": "2026-12-23"
+    },
+    {
+      "id": "aec-b9b3719618d0",
+      "name": "Relais Schangala",
+      "city": "Kientzheim",
+      "date": "2026-12-27",
+      "end": "2026-12-27",
+      "kind": "Route",
+      "dist": [],
+      "zone": "centre",
+      "source": "https://www.csl-neuf-brisach-athletisme.fr/Evenements/Corrida_Jean_Ritzenthaler.php",
+      "certainty": "confirmée",
+      "country": "FR",
+      "relay": true,
+      "distance_note": "6,9 km au total par équipe de 3 ; chaque athlète effectue 2 tours non consécutifs.",
+      "formats": [
+        {
+          "name": "Relais Schangala — total équipe",
+          "date": "2026-12-27",
+          "distanceKm": 6.9
+        }
+      ],
+      "source_type": "official",
+      "verified_at": "2026-12-23"
     }
   ]
 }

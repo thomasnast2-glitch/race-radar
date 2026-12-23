@@ -4,7 +4,7 @@ Agenda Running, Trail, HYROX et Cyclo : https://thomasnast2-glitch.github.io/rac
 
 ## Synchronisations
 
-Les dates et formats vérifiés sur les pages des organisateurs figurent dans `official_events.json`. Ce registre est réappliqué avant les imports secondaires, qui ne doivent pas fusionner deux formats distincts ni remplacer les distances officielles. Les courses sur plusieurs jours conservent leur intervalle et leurs dates par format dans la fiche. Une date confirmée ne prouve pas la disponibilité des inscriptions.
+Les dates et formats vérifiés sur les pages des organisateurs ou calendriers fédéraux officiels figurent dans `official_events.json`. Ce registre est réappliqué avant les imports secondaires, qui ne doivent pas fusionner deux formats distincts ni remplacer les distances officielles. Les courses sur plusieurs jours conservent leur intervalle et leurs dates par format dans la fiche. Une date confirmée ne prouve pas la disponibilité des inscriptions.
 
 L'état Running affiche les collectes indisponibles et les conflits de dates, même si la veille des liens ou le workflow réussit. Les exclusions de meetings de piste/salle sont conservées dans `excluded_events.json`.
 
@@ -63,7 +63,9 @@ Voir [PRICING.md](PRICING.md) pour le format, les règles et les tests navigateu
 Les cartes et les fiches distinguent « Vérifié sur le site officiel » et « À confirmer ».
 Le badge vérifié exige `source_type: "official"`, une URL HTTP(S) et une date
 `verified_at` valide, non future. La date reste visible : il s'agit d'une vérification
-historique des informations, pas d'une promesse de places disponibles. Une course
+historique des informations, pas d'une promesse de places disponibles.
+Les doublons identifiés sont conservés dans le JSON avec un `duplicate_of` vers la fiche canonique : une seule carte est affichée et les anciens favoris restent accessibles.
+Le bandeau distingue la dernière modification des données du dernier contrôle de source ; une panne de Running ne masque pas Cyclo, et inversement. Une course
 marquée `certainty: "confirmée"` par un calendrier secondaire ne suffit pas.
 Les contrôles de collecte, les tarifs et les annonces d'inscription HYROX gardent
 leurs indicateurs séparés. Aucune nouvelle vérification officielle n'est inventée.

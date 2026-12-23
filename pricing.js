@@ -36,6 +36,7 @@
   function price(event,distance,sport,data){
     const verified=official(event,distance,data);
     if(verified)return verified;
+    if(event.relay)return {status:'unavailable'}; // Pas de tarif individuel estimé sur la distance totale de l’équipe.
     const n=km(distance),rule=RULES[sport]?.[event.kind];
     if(!rule||n===null)return {status:'unavailable'};
     return {status:'estimated',min:Math.round(rule[0]+rule[1]*n),max:Math.round(rule[2]+rule[3]*n)};

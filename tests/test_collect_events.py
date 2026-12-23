@@ -40,6 +40,27 @@ class ParseTest(unittest.TestCase):
         added, review = m.merge_candidates(existing, [new])
         self.assertEqual((added,len(review),len(existing['running'])),(0,1,1))
 
+    def test_two_week_same_name_conflict_is_held_without_touching_existing(self):
+        old = {'id':'old','name':'Les Foulées du Schiebenberg','city':'Dinsheim-sur-Bruche','date':'2027-04-10'}
+        new = dict(old, id='new', date='2027-04-24')
+        data = {'running':[old]}
+        added, review = m.merge_candidates(data, [new])
+        self.assertEqual((added, len(review), len(data['running'])), (0, 1, 1))
+        self.assertEqual(data['running'][0]['date'], '2027-04-10')
+        self.assertFalse(m.is_conflicting_date(old, dict(new, date='2028-04-23')))
+
+    def test_official_duplicate_alias_is_not_used_for_secondary_edits(self):
+        data = {'running':[]}
+        m.apply_official_events(data)
+        canonical = next(e for e in data['running'] if e['id']=='v27-5245edf198a1')
+        alias = dict(canonical, id='aec-5bcd18ebc4dc', dist=[5,10], source_type='secondary', duplicate_of=canonical['id'])
+        data['running'].insert(0, alias)
+        candidate = dict(canonical, id='incoming', dist=[12])
+        self.assertEqual(m.merge_alsace(data, [candidate]), (0,0,[]))
+        self.assertEqual(canonical['dist'], [5,10,20])
+        self.assertEqual(alias['dist'], [5,10])
+        self.assertEqual(canonical['date'], '2027-04-24')
+
     def test_ffa_excludes_field_and_indoor_meetings_mislabelled_as_cross(self):
         names = ['Meeting 3 lancers PCA AV', 'Meeting De Lancers Longs',
                  'Meeting en salle U14 PCA ESRCAC', 'Meeting CDA 68 en salle à partir de U16',
@@ -64,13 +85,25 @@ class ParseTest(unittest.TestCase):
 
     def test_official_editions_survive_secondary_merges_and_replays(self):
         data = {'running':[]}
-        self.assertEqual(m.apply_official_events(data), 7)
+        self.assertEqual(m.apply_official_events(data), 12)
         self.assertEqual(m.apply_official_events(data), 0)
         original = next(e.copy() for e in data['running'] if e['id'] == 'aec-489641e0d032')
         secondary = dict(original, dist=[48.9], source='https://secondary.example')
         self.assertEqual(m.merge_alsace(data, [secondary]), (0, 0, []))
         self.assertEqual(next(e for e in data['running'] if e['id'] == original['id'])['dist'], [47])
         self.assertEqual(next(e for e in data['running'] if e['id'] == 'r26')['date'], '2027-05-30')
+
+    def test_registered_races_and_relay_distances_protected(self):
+        data = {'running':[]}
+        m.apply_official_events(data)
+        by_id = {e['id']:e for e in data['running']}
+        self.assertEqual(by_id['r15']['dist'], [3.3,6.9])
+        self.assertEqual(by_id['r19']['dist'], [12,23,42,53])
+        self.assertEqual(by_id['aec-b9b3719618d0']['dist'], [])
+        ekiden = by_id['aec-4dadb85de599']
+        self.assertEqual((ekiden['kind'], ekiden['dist']), ('Route',[5,7.195,10,15]))
+        m.merge_alsace(data, [dict(ekiden, id='secondary', dist=[20,42.195])])
+        self.assertEqual(ekiden['dist'], [5,7.195,10,15])
 
     def test_specific_format_repairs_distances_from_an_old_aggregate(self):
         semi = {'id':'semi','name':'Le Semi-Marathon de Colmar','city':'Colmar',

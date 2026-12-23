@@ -424,13 +424,14 @@
       "kind": "Route",
       "dist": [
         3.3,
-        6.6,
         6.9
       ],
       "zone": "centre",
-      "source": "https://www.trainetic.io/calendrier-courses/haut-rhin/",
+      "source": "https://www.csl-neuf-brisach-athletisme.fr/Evenements/Corrida_Jean_Ritzenthaler.php",
       "certainty": "confirmée",
-      "country": "FR"
+      "country": "FR",
+      "source_type": "official",
+      "verified_at": "2026-12-23"
     },
     {
       "id": "aec-b9b3719618d0",
@@ -438,14 +439,23 @@
       "city": "Kientzheim",
       "date": "2026-12-27",
       "end": "2026-12-27",
-      "kind": "Nature",
-      "dist": [
-        6.9
-      ],
+      "kind": "Route",
+      "dist": [],
       "zone": "centre",
-      "source": "https://www.alsace-en-courant.com/courses/fiche.php?course=corridakientzheimrelais",
-      "certainty": "à vérifier",
-      "country": "FR"
+      "source": "https://www.csl-neuf-brisach-athletisme.fr/Evenements/Corrida_Jean_Ritzenthaler.php",
+      "certainty": "confirmée",
+      "country": "FR",
+      "relay": true,
+      "distance_note": "6,9 km au total par équipe de 3 ; chaque athlète effectue 2 tours non consécutifs.",
+      "formats": [
+        {
+          "name": "Relais Schangala — total équipe",
+          "date": "2026-12-27",
+          "distanceKm": 6.9
+        }
+      ],
+      "source_type": "official",
+      "verified_at": "2026-12-23"
     },
     {
       "name": "Cross corpo Décathlon village",
@@ -777,14 +787,15 @@
       "dist": [
         12,
         23,
-        42.0,
-        42.2,
-        52
+        42,
+        53
       ],
       "zone": "sud",
-      "source": "https://fr.milesrepublic.com/trail/haut-rhin",
+      "source": "https://www.trailpetitballon.fr/programme/",
       "certainty": "confirmée",
-      "country": "FR"
+      "country": "FR",
+      "source_type": "official",
+      "verified_at": "2026-12-23"
     },
     {
       "id": "aec-91fe6860dcc4",
@@ -805,15 +816,38 @@
       "city": "Strasbourg",
       "date": "2027-04-04",
       "end": "2027-04-04",
-      "kind": "Nature",
+      "kind": "Route",
       "dist": [
-        20.0,
-        42.195
+        5,
+        7.195,
+        10,
+        15
       ],
       "zone": "nord",
-      "source": "https://www.alsace-en-courant.com/courses/fiche.php?course=marathonstrasbourgekiden",
-      "certainty": "à vérifier",
-      "country": "FR"
+      "source": "https://ekidenstrasbourg.eu/lepreuve/",
+      "certainty": "confirmée",
+      "country": "FR",
+      "relay": true,
+      "distance_note": "Relais individuels à 4/6 : 5, 7,195, 10 ou 15 km selon le format. Marathon 42,195 km au total en équipe de 4 ou 6. Duo 20 km au total, 4 tours de 5 km dans l’ordre choisi.",
+      "formats": [
+        {
+          "name": "Relais à 6 — total équipe",
+          "date": "2027-04-04",
+          "distanceKm": 42.195
+        },
+        {
+          "name": "Relais à 4 — total équipe",
+          "date": "2027-04-04",
+          "distanceKm": 42.195
+        },
+        {
+          "name": "Duo — total équipe",
+          "date": "2027-04-04",
+          "distanceKm": 20
+        }
+      ],
+      "source_type": "official",
+      "verified_at": "2026-12-23"
     },
     {
       "id": "aec-c8600d13331a",
@@ -890,23 +924,6 @@
       "source": "https://www.alsace-en-courant.com/courses/fiche.php?course=tourwurzel",
       "certainty": "à vérifier",
       "country": "FR"
-    },
-    {
-      "name": "Les Foulées du Schiebenberg",
-      "city": "Dinsheim-sur-Bruche",
-      "date": "2027-04-10",
-      "end": "2027-04-10",
-      "kind": "Nature",
-      "dist": [
-        5,
-        10,
-        20
-      ],
-      "zone": "nord",
-      "source": "https://www.le-sportif.com/calendrier/232473/foulees-du-schiebenberg-2027-dinsheim-sur-bruche/course-a-pied-sur-route/",
-      "certainty": "à vérifier",
-      "country": "FR",
-      "id": "v27-5245edf198a1"
     },
     {
       "id": "aec-6a03a79dee31",
@@ -1032,6 +1049,26 @@
       "country": "FR"
     },
     {
+      "name": "Les Foulées du Schiebenberg",
+      "city": "Dinsheim-sur-Bruche",
+      "date": "2027-04-24",
+      "end": "2027-04-24",
+      "kind": "Nature",
+      "dist": [
+        5,
+        10,
+        20
+      ],
+      "zone": "nord",
+      "source": "https://www.athle.fr/competitions/les-foulees-du-schiebenberg/350813",
+      "certainty": "confirmée",
+      "country": "FR",
+      "id": "v27-5245edf198a1",
+      "source_type": "official",
+      "verified_at": "2026-12-23",
+      "previous_date": "2027-04-10"
+    },
+    {
       "id": "aec-5bcd18ebc4dc",
       "name": "Les foulées du Schiebenberg",
       "city": "Dinsheim-sur-Bruche",
@@ -1039,13 +1076,15 @@
       "end": "2027-04-24",
       "kind": "Nature",
       "dist": [
-        5.0,
-        10.0
+        5,
+        10
       ],
       "zone": "nord",
       "source": "https://www.alsace-en-courant.com/courses/fiche.php?course=schiebenberg5km",
       "certainty": "à vérifier",
-      "country": "FR"
+      "country": "FR",
+      "duplicate_of": "v27-5245edf198a1",
+      "duplicate_reason": "Même édition et lieu, formats agrégés dans la fiche canonique ; identifiant historique conservé."
     },
     {
       "name": "Trail du Grand Ballon — Printanière",
@@ -2552,7 +2591,7 @@
       "young": false
     }
   ],
-  "asOf": "2026-12-16",
+  "asOf": "2026-12-23",
   "runningCheckedAt": "2026-12-22",
   "collectionStatus": [
     {

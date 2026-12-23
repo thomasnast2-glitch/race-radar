@@ -314,7 +314,7 @@ def parse_miles(html: str, base_url: str, today: date) -> tuple[list[dict], int]
 
 
 def is_conflicting_date(a: dict, b: dict) -> bool:
-    """Même course/ville +/- 7 jours, mais date différente : revue humaine."""
+    """Même course/ville : +/- 7 jours, ou 21 jours pour le même nom exact et la même année, en revue humaine."""
     if normalized(a['city']) != normalized(b['city']) or different_race_variant(a, b):
         return False
     if overlapping_dates(a, b):
@@ -323,7 +323,9 @@ def is_conflicting_date(a: dict, b: dict) -> bool:
         return False
     try:
         delta = abs((date.fromisoformat(a['date']) - date.fromisoformat(b['date'])).days)
-        return 0 < delta <= 7
+        same_name = normalized(a['name']) == normalized(b['name'])
+        same_year = a['date'][:4] == b['date'][:4]
+        return 0 < delta <= (21 if same_name and same_year else 7)
     except ValueError:
         return False
 
@@ -891,7 +893,7 @@ def merge_alsace(existing: dict, candidates: list[dict]) -> tuple[int, int, list
     added, updated = 0, 0
     review = []
     for item in candidates:
-        match = next((e for e in existing['running'] if equivalent_alsace(e,item)), None)
+        match = next((e for e in existing['running'] if not e.get('duplicate_of') and equivalent_alsace(e,item)), None)
         if match:
             if match.get('source_type') == 'official':
                 continue  # Une source secondaire ne remplace pas les distances vérifiées.
@@ -924,9 +926,9 @@ def merge_alsace(existing: dict, candidates: list[dict]) -> tuple[int, int, list
 VERIFIED_2027 = (
     {
         'name': 'Les Foulées du Schiebenberg', 'city': 'Dinsheim-sur-Bruche',
-        'date': '2027-04-10', 'end': '2027-04-10', 'kind': 'Nature',
+        'date': '2027-04-24', 'end': '2027-04-24', 'kind': 'Nature',
         'dist': [5, 10, 20], 'zone': 'nord',
-        'source': 'https://www.le-sportif.com/calendrier/232473/foulees-du-schiebenberg-2027-dinsheim-sur-bruche/course-a-pied-sur-route/',
+        'source': 'https://www.athle.fr/competitions/les-foulees-du-schiebenberg/350813',
         'certainty': 'à vérifier', 'country': 'FR',
     },
     {
@@ -975,8 +977,10 @@ def merge_verified_2027(existing: dict, today: date) -> tuple[int, int, list[dic
             raise ValueError('Commune non presente dans les zones existantes : ' + item['city'])
         key = normalized(item['name'] + '|' + item['city'] + '|' + item['date'])
         item['id'] = 'v27-' + hashlib.sha256(key.encode()).hexdigest()[:12]
-        existing_match = next((e for e in existing['running'] if equivalent_alsace(e, item)), None)
+        existing_match = next((e for e in existing['running'] if not e.get('duplicate_of') and equivalent_alsace(e, item)), None)
         if existing_match:
+            if existing_match.get('source_type') == 'official':
+                continue
             if date.fromisoformat(existing_match['date']).year != 2027:
                 raise ValueError("Erreur d'annee de course lors de la fusion")
             previous = set(existing_match.get('dist') or [])
