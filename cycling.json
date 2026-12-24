@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-11-26",
+  "asOf": "2026-12-24",
   "cycling": [
     {
       "id": "cyc-babybel-gravel-2027",
@@ -38,7 +38,7 @@
         139
       ],
       "elevation": "563–1 664 m D+ selon parcours",
-      "status": "Date confirmée",
+      "status": "Date confirmée · Inscriptions ouvertes",
       "source": "https://cyclosportive-babybel.fr/journee/route/",
       "verified": "2026-10-31"
     },
@@ -320,6 +320,6 @@
       "verified": "2026-10-31"
     }
   ],
-  "cyclingCheckedAt": "2026-12-23",
+  "cyclingCheckedAt": "2026-12-24",
   "cyclingSourcesAccessible": 7
 }

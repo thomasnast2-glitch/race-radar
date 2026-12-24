@@ -1,21 +1,23 @@
 {
-  "lastCheckedAt": "2026-12-23T14:19:45+00:00",
+  "lastCheckedAt": "2026-12-24T14:20:56+00:00",
   "sources": [
     {
       "event_id": "cyc-babybel-route-2027",
       "url": "https://cyclosportive-babybel.fr/journee/route/",
       "result": "OK",
-      "sha256": "d3f2c65b0736c2ddc19ccf51c1a2340ef779ee075e10174cacbc422410bdb6df",
+      "sha256": "e3457a3134ccc2fb0f0c6d140106015f5bab5f0896bfdad2e5db77ce1a6034dd",
       "dates_2027_detectees": [
         "2027-05-16"
       ],
-      "modifications": []
+      "modifications": [
+        "inscriptions ouvertes"
+      ]
     },
     {
       "event_id": "cyc-babybel-gravel-2027",
       "url": "https://cyclosportive-babybel.fr/",
       "result": "OK",
-      "sha256": "f4fdc3e810376653c0037349c4471a3e034041b094b81c995f24e9c4327351a9",
+      "sha256": "79470f891078a10522bf9e604f89936c0a1074bf23f5f1059a3d66765cd92e84",
       "dates_2027_detectees": [
         "2027-03-15",
         "2027-05-16"
