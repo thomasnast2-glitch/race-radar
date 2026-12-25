@@ -1,5 +1,5 @@
 {
-  "lastCheckedAt": "2026-12-24T14:20:56+00:00",
+  "lastCheckedAt": "2026-12-25T14:17:06+00:00",
   "sources": [
     {
       "event_id": "cyc-babybel-route-2027",
@@ -9,9 +9,7 @@
       "dates_2027_detectees": [
         "2027-05-16"
       ],
-      "modifications": [
-        "inscriptions ouvertes"
-      ]
+      "modifications": []
     },
     {
       "event_id": "cyc-babybel-gravel-2027",
