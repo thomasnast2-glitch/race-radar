@@ -114,6 +114,27 @@ class ParseTest(unittest.TestCase):
         self.assertEqual(semi['dist'], [21.1])
         self.assertEqual(m.merge_alsace(data, [candidate]), (0,0,[]))
 
+    def test_ffa_discipline_not_generic_competition_family(self):
+        rows = [
+            ('Meeting Sprint Haies + Poids', 'Salle', 'Meeting - Course - Cross'),
+            ('Meeting du Nouvel An', 'Stade', 'Meeting - Course - Cross'),
+            ('Course du Nouvel An 10 km', 'Running', 'Meeting - Course - Cross'),
+            ('Trail du Nouvel An', 'Running', 'Meeting - Course - Cross'),
+            ('Cross de la ville', 'Cross', 'Meeting - Course - Cross'),
+            ('Discipline inconnue', '', 'Meeting - Course - Cross'),
+        ]
+        html = '<table>' + ''.join(
+            f'<tr><td>03 janvier 2027</td><td>{name}</td>'
+            f'<td>Obernai<br/>067 - G-E</td><td>{discipline}<br/>{family}</td></tr>'
+            for name, discipline, family in rows) + '</table>'
+        events, seen = m.parse_ffa(html, self.TODAY)
+        self.assertEqual(seen, 3)
+        self.assertEqual([(e['name'], e['kind']) for e in events], [
+            ('Course du Nouvel An 10 km', 'Route'),
+            ('Trail du Nouvel An', 'Trail'),
+            ('Cross de la ville', 'Cross'),
+        ])
+
     def test_ffa_parser_regional(self):
         html = '''<table><tr><td>08 novembre</td><td>Courses de Colmar</td><td>Colmar<br/>068 - G-E</td><td>Running</td></tr></table>'''
         events, seen = m.parse_ffa(html, self.TODAY)

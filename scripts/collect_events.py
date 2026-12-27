@@ -121,8 +121,12 @@ def parse_ffa(html: str, today: date, year_hint: int | None = None, season: int 
         # Aucune interprétation à partir des autres tables du site.
         if not m_date or not re.search(r'\b0?(?:67|68)\b', raw_city):
             continue
+        # La cellule commence par la discipline FFA, suivie de la famille
+        # générique « Meeting - Course - Cross » (également pour Salle/Stade).
+        # Seule la discipline, jamais la famille, détermine l'éligibilité.
         kind_raw = normalized(cells[3].get_text(' ', strip=True))
-        if not ('running' in kind_raw or 'cross' in kind_raw):
+        discipline = kind_raw.split(' ', 1)[0]
+        if discipline not in ('running', 'cross'):
             continue
         seen += 1
         # La ville et le departement peuvent etre dans un meme td ou deux sous-elements.
@@ -133,7 +137,7 @@ def parse_ffa(html: str, today: date, year_hint: int | None = None, season: int 
         name = cells[1].get_text(' ', strip=True)
         if len(name) < 4 or 'annule' in normalized(name) or not running_event_name(name):
             continue
-        kind = 'Cross' if 'cross' in kind_raw else ('Trail' if 'trail' in normalized(name) else 'Nature' if 'nature' in normalized(name) else 'Route')
+        kind = 'Cross' if discipline == 'cross' else ('Trail' if 'trail' in normalized(name) else 'Nature' if 'nature' in normalized(name) else 'Route')
         href = None
         for a in tr.select('a[href]'):
             h = a.get('href', '')

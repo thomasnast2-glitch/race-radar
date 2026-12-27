@@ -1,6 +1,11 @@
 # Passation — RACE//RADAR
 
-Dernière mise à jour : 23 décembre 2026, Europe/Paris.
+Dernière mise à jour : 27 décembre 2026, Europe/Paris.
+
+## Maintenance ciblée du 27 décembre
+- Faux Cross : Meeting Sprint Haies + Poids, Obernai, 03/01/2027. Le calendrier FFA indique Salle puis la famille générique « Meeting - Course - Cross » ; confirmation par https://large.athle.fr/meeting-indoor-sprint-haies-poids/. La discipline en tête de cellule prime sur la famille : Running vers Route/Trail/Nature, Cross vers Cross, autres disciplines écartées.
+- Fiche déplacée vers excluded_events.json avec son ID d'origine `ffa-c08898ccd3bc`, aucun autre événement modifié. ID déjà présent dans .ifttt_seen.json, mémoire d'alertes conservée, aucun renvoi demandé.
+- Régression hors réseau couvrant Salle, Stade, Running Route/Trail, Cross et famille sans discipline. CI et publication à vérifier après intégration.
 
 ## Audit ciblé du 23 décembre — corrections publiées
 
