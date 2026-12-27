@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-11-22",
+  "reviewedAt": "2026-12-27",
   "reason": "Meetings de piste, perche, lancers ou salle classés à tort Cross",
   "events": [
     {
@@ -79,6 +79,22 @@
       "source": "https://www.athle.fr/competitions/meeting-perche-en-salle-pca-esrcac/357220",
       "certainty": "à vérifier",
       "country": "FR"
+    },
+    {
+      "id": "ffa-c08898ccd3bc",
+      "name": "Meeting Sprint Haies + Poids",
+      "city": "Obernai",
+      "date": "2027-01-03",
+      "end": "2027-01-03",
+      "kind": "Cross",
+      "dist": [],
+      "zone": "centre",
+      "source": "https://www.athle.fr/competitions/meeting-sprint-haies-poids/359793",
+      "certainty": "à vérifier",
+      "country": "FR",
+      "exclusion_reason": "Discipline FFA Salle, non course hors stade; la famille générique Meeting - Course - Cross ne désigne pas le Cross.",
+      "exclusion_source": "https://large.athle.fr/meeting-indoor-sprint-haies-poids/",
+      "excluded_at": "2026-12-27"
     }
   ]
 }
