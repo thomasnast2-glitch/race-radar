@@ -2599,8 +2599,8 @@
       "url": "https://www.athle.fr/base/calendrier",
       "status": "ok",
       "checkedAt": "2026-12-27",
-      "rows": 3,
-      "inArea": 2
+      "rows": 2,
+      "inArea": 1
     },
     {
       "name": "FFA calendrier mensuel",
@@ -2697,18 +2697,17 @@
       "name": "Cross corpo 68",
       "url": "https://www.crosscorpos68.fr/",
       "checkedAt": "2026-12-27",
-      "status": "programme_preliminaire",
+      "status": "live",
       "scheduled": 4,
-      "live": 0,
-      "error": "impossible de vérifier robots.txt : HTTP 503"
+      "live": 3
     }
   ],
   "collectionSummary": {
     "date": "2026-12-27",
-    "sourcesOk": 3,
+    "sourcesOk": 4,
     "sourcesTotal": 6,
-    "candidates": 132,
-    "added": 1,
+    "candidates": 130,
+    "added": 0,
     "conflicts": 0,
     "officialWatchOk": 2,
     "officialWatchTotal": 2
