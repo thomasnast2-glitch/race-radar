@@ -5,7 +5,7 @@ Dernière mise à jour : 27 décembre 2026, Europe/Paris.
 ## Maintenance ciblée du 27 décembre
 - Faux Cross : Meeting Sprint Haies + Poids, Obernai, 03/01/2027. Le calendrier FFA indique Salle puis la famille générique « Meeting - Course - Cross » ; confirmation par https://large.athle.fr/meeting-indoor-sprint-haies-poids/. La discipline en tête de cellule prime sur la famille : Running vers Route/Trail/Nature, Cross vers Cross, autres disciplines écartées.
 - Fiche déplacée vers excluded_events.json avec son ID d'origine `ffa-c08898ccd3bc`, aucun autre événement modifié. ID déjà présent dans .ifttt_seen.json, mémoire d'alertes conservée, aucun renvoi demandé.
-- Régression hors réseau couvrant Salle, Stade, Running Route/Trail, Cross et famille sans discipline. CI et publication à vérifier après intégration.
+- Régression hors réseau couvrant Salle, Stade, Running Route/Trail, Cross et famille sans discipline. CI complète réussie : [52172105438](https://github.com/thomasnast2-glitch/race-radar/actions/runs/52172105438). [PR n°9](https://github.com/thomasnast2-glitch/race-radar/pull/9) fusionnée (`25ee3d9`). [Running/Pages](https://github.com/thomasnast2-glitch/race-radar/actions/runs/52172310887) réussi. Contrôle du JSON main après collecte : 154 → 153 fiches brutes (une seule exclusion, aucun nouvel ID), l'ID archivé reste présent et la mémoire IFTTT est strictement inchangée. L'outil de consultation web ne permet pas de relire le JSON public ; la réussite de la publication Pages est confirmée par le workflow.
 
 ## Audit ciblé du 23 décembre — corrections publiées
 
