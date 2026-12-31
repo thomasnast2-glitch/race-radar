@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2026-12-30",
+  "checkedAt": "2026-12-31",
   "sources": [
     {
       "name": "CDR67",
       "url": "https://running67.fr/running.html",
       "status": "links_found",
-      "checkedAt": "2026-12-30",
+      "checkedAt": "2026-12-31",
       "links": [
         {
           "url": "https://running67.fr/running.html",
@@ -63,13 +63,8 @@
       "name": "CDA68",
       "url": "https://cd68.athle.fr/asp.net/espaces.html/html.aspx?id=45230",
       "status": "links_found",
-      "checkedAt": "2026-12-30",
+      "checkedAt": "2026-12-31",
       "links": [
-        {
-          "url": "http://cd68.athle.fr/asp.net/espaces.html/html.aspx?id=48155",
-          "label": "ASSEMBLEE GENERALE 2026",
-          "format": "page"
-        },
         {
           "url": "http://cd68.athle.fr/asp.net/espaces.html/html.aspx?id=45230",
           "label": "CALENDRIER DES COMPÉTITIONS - TÉLÉCHARGEMENTS",
