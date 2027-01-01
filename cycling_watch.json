@@ -1,32 +1,21 @@
 {
-  "lastCheckedAt": "2026-12-31T14:53:24+00:00",
+  "lastCheckedAt": "2027-01-01T15:22:31+00:00",
   "sources": [
     {
       "event_id": "cyc-babybel-route-2027",
       "url": "https://cyclosportive-babybel.fr/journee/route/",
-      "result": "OK",
-      "sha256": "2a9da101dbf9a2827e61e061426af244b69bb4dc345983e741ed2da0b9a015a2",
-      "dates_2027_detectees": [
-        "2027-05-16"
-      ],
-      "modifications": []
+      "result": "Protection anti-bot detectee, aucun contournement"
     },
     {
       "event_id": "cyc-babybel-gravel-2027",
       "url": "https://cyclosportive-babybel.fr/",
-      "result": "OK",
-      "sha256": "7cc4ea94b69078343e1c415d11cdd2d98989f07882b2c789f338a77a11bc37f9",
-      "dates_2027_detectees": [
-        "2027-03-15",
-        "2027-05-16"
-      ],
-      "modifications": []
+      "result": "Protection anti-bot detectee, aucun contournement"
     },
     {
       "event_id": "cyc-tricolore-2027",
       "url": "https://lasundgauvienne.fr/",
       "result": "OK",
-      "sha256": "623760e7efbfa7381b1d869d3e165f1728e833928b646f019811223ed84963a8",
+      "sha256": "9330fdaa5b2867b68028283c1ef8b539da0d42ee2b910185aec473f9acabac25",
       "dates_2027_detectees": [
         "2027-06-25",
         "2027-06-26",
