@@ -2592,20 +2592,20 @@
     }
   ],
   "asOf": "2026-12-27",
-  "runningCheckedAt": "2026-12-31",
+  "runningCheckedAt": "2027-01-01",
   "collectionStatus": [
     {
       "name": "FFA",
       "url": "https://www.athle.fr/base/calendrier",
       "status": "ok",
-      "checkedAt": "2026-12-31",
+      "checkedAt": "2027-01-01",
       "rows": 1,
       "inArea": 0
     },
     {
       "name": "FFA calendrier mensuel",
       "url": "https://www.athle.fr/contenu/tout-le-calendrier-2027/5255",
-      "checkedAt": "2026-12-31",
+      "checkedAt": "2027-01-01",
       "discovered": 0,
       "read": 0,
       "failed": 0,
@@ -2622,23 +2622,13 @@
       "status": "unavailable",
       "regionalRows": 0,
       "areaCandidates": 0,
-      "checkedAt": "2026-12-31",
+      "checkedAt": "2027-01-01",
       "error": "robots.txt interdit la collecte : https://www.athle.fr/bases/liste.aspx?frmbase=calendrier&frmdate1=&frmdate2=&frmdepartement=&frmepreuve=&frmespace=0&frmligue=G-E&frmmode=1&frmniveau=&frmniveaulab=&f"
     },
     {
       "name": "Alsace en courant",
       "status": "ok",
       "years": {
-        "2026": {
-          "status": "ok",
-          "rows": 445,
-          "upcoming": 0,
-          "inArea": 0,
-          "excludedType": 21,
-          "unrecognizedCities": [],
-          "skippedDates": 0,
-          "candidates": 0
-        },
         "2027": {
           "status": "ok",
           "rows": 450,
@@ -2681,29 +2671,29 @@
           "candidates": 120
         }
       },
-      "pagesOk": 2,
+      "pagesOk": 1,
       "candidates": 120,
-      "checkedAt": "2026-12-31",
-      "url": "https://www.alsace-en-courant.com/courses/index_2026.php"
+      "checkedAt": "2027-01-01",
+      "url": "https://www.alsace-en-courant.com/courses/index_2027.php"
     },
     {
       "name": "Courses 2027 documentees",
       "status": "ok",
-      "checkedAt": "2026-12-31",
+      "checkedAt": "2027-01-01",
       "catalogueSize": 4,
       "new": 0
     },
     {
       "name": "Cross corpo 68",
       "url": "https://www.crosscorpos68.fr/",
-      "checkedAt": "2026-12-31",
+      "checkedAt": "2027-01-01",
       "status": "live",
       "scheduled": 4,
       "live": 3
     }
   ],
   "collectionSummary": {
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "sourcesOk": 4,
     "sourcesTotal": 6,
     "candidates": 127,

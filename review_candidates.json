@@ -1,20 +1,10 @@
 {
-  "checkedAt": "2026-12-31",
+  "checkedAt": "2027-01-01",
   "conflicts": [],
   "officialCandidates": [],
   "alsaceStatus": {
     "status": "ok",
     "years": {
-      "2026": {
-        "status": "ok",
-        "rows": 445,
-        "upcoming": 0,
-        "inArea": 0,
-        "excludedType": 21,
-        "unrecognizedCities": [],
-        "skippedDates": 0,
-        "candidates": 0
-      },
       "2027": {
         "status": "ok",
         "rows": 450,
@@ -57,10 +47,10 @@
         "candidates": 120
       }
     },
-    "pagesOk": 2,
+    "pagesOk": 1,
     "candidates": 120,
-    "checkedAt": "2026-12-31",
-    "url": "https://www.alsace-en-courant.com/courses/index_2026.php"
+    "checkedAt": "2027-01-01",
+    "url": "https://www.alsace-en-courant.com/courses/index_2027.php"
   },
   "alsaceDateConflicts": [],
   "verified2027Conflicts": [],
@@ -72,7 +62,7 @@
     "status": "unavailable",
     "regionalRows": 0,
     "areaCandidates": 0,
-    "checkedAt": "2026-12-31",
+    "checkedAt": "2027-01-01",
     "error": "robots.txt interdit la collecte : https://www.athle.fr/bases/liste.aspx?frmbase=calendrier&frmdate1=&frmdate2=&frmdepartement=&frmepreuve=&frmespace=0&frmligue=G-E&frmmode=1&frmniveau=&frmniveaulab=&f"
   }
 }
